@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge"/>
+  <title>Fuzzy Search</title>
+  <script type="text/javascript" src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+</head>
+<body>
+  <div id="app" class="app">
+    <header class="header">
+      <h1 class="title">Fuzzy Search</h1>
+      <p class="subtitle">Find cells even with typos or phonetic spelling</p>
+    </header>
+
+    <div class="search-section">
+      <div class="search-box-wrap">
+        <span class="search-icon" aria-hidden="true">&#xE721;</span>
+        <input
+          type="text"
+          id="search-input"
+          class="search-input"
+          placeholder="e.g. Oprating Icom, contact name..."
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="scope-row">
+        <label class="scope-label">Search in</label>
+        <div class="scope-options">
+          <label class="radio-wrap">
+            <input type="radio" name="scope" value="sheet" id="scope-sheet" checked/>
+            <span>Current sheet</span>
+          </label>
+          <label class="radio-wrap">
+            <input type="radio" name="scope" value="workbook" id="scope-workbook"/>
+            <span>Entire workbook</span>
+          </label>
+        </div>
+      </div>
+
+      <button type="button" id="search-btn" class="btn btn-primary">Search</button>
+    </div>
+
+    <div class="results-section">
+      <div class="results-header">
+        <span id="results-count" class="results-count">No results</span>
+      </div>
+      <ul id="results-list" class="results-list" role="list"></ul>
+      <div id="results-empty" class="results-empty hidden">
+        <p>Enter a search term and click Search.</p>
+        <p class="hint">Try misspelling on purpose: &quot;Oprating Icom&quot; finds &quot;Operating Income&quot;.</p>
+      </div>
+      <div id="results-loading" class="results-loading hidden">Searching...</div>
+    </div>
+  </div>
+</body>
+</html>
